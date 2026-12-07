@@ -87,8 +87,17 @@ int find_exit(char* command){
     }
 }
 
+
+/*
+Displays command invite "enseash % "
+Takes status from last executed command as argument to display the exit or signal value returned
+*/
 void cmd_invite(int status){
+
+    // creating an empty string to add custom invite
+    // depending of presence of signal/error in last command
     char* invite = malloc(sizeof(char)*MAX_LEN);
+
     if(WIFEXITED(status)){
         snprintf(invite, MAX_LEN, "enseash [exit:%d] %% ", WEXITSTATUS(status));
     }
@@ -98,6 +107,7 @@ void cmd_invite(int status){
     else{
         snprintf(invite, MAX_LEN, "enseash %% ");
     }
+    
     my_print(invite);
 }
 
