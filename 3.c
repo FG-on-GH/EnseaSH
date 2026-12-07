@@ -48,7 +48,7 @@ void get_command(char* buffer){
 /*
 Creates a child process to execute given command
 */
-void exe_command(char* command){
+int exe_command(char* command){
 
     pid_t pid = fork();
 
@@ -70,12 +70,13 @@ void exe_command(char* command){
             perror("Error waiting child process");
             exit(EXIT_FAILURE);
         }
+        return status;
     }
 }
 
 /*
-Compares given command with "\0" (to check for Ctrl+d) and "exit"
-Returns EXIT_SIGNAL (defined as 1) if found, 0 else
+Compares given command with "\0" (check for empty input meaning Ctrl+d) and "exit"
+Returns EXIT_SIGNAL (defined as 1) if one of them is found, 0 else
 */
 int find_exit(char* command){
     if(strncmp("\0", command, MAX_LEN)==0 || strncmp("exit", command, MAX_LEN)==0){
@@ -85,8 +86,6 @@ int find_exit(char* command){
         return 0;
     }
 }
-
-
 
 int main(){
 
@@ -107,7 +106,7 @@ int main(){
         }
         exe_command(buffer);
     }
-    
+
     free(buffer);
     return EXIT_SUCCESS;
 }
