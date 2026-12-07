@@ -1,3 +1,6 @@
+// François-Gabriel Sourbé
+// Gaëtan Rémond
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

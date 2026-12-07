@@ -1,3 +1,6 @@
+// François-Gabriel Sourbé
+// Gaëtan Rémond
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -83,7 +86,7 @@ void exe_command(char* command, int* status, int* chrono){
         }
         // converting the second counter into milisecond
         // as well as the nanoseconds "after the coma" (as timer in ns = tv_sec * 1e9 + tv_nsec)
-        *chrono= (stop.tv_sec-start.tv_sec)*1e3 + (stop.tv_nsec-start.tv_nsec)/1e6;
+        *chrono=(stop.tv_sec-start.tv_sec)*1e3 + (stop.tv_nsec-start.tv_nsec)/1e6;
     }
 }
 
