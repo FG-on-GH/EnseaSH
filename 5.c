@@ -81,7 +81,9 @@ void exe_command(char* command, int* status, int* chrono){
             perror("Error stopping chrnometer");
             exit(EXIT_FAILURE);
         }
-        *chrono=stop.tv_sec-start.tv_sec;
+        // converting the second counter into milisecond
+        // as well as the nanoseconds "after the coma" (as timer in ns = tv_sec * 1e9 + tv_nsec)
+        *chrono= (stop.tv_sec-start.tv_sec)*1e3 + (stop.tv_nsec-start.tv_nsec)/1e6;
     }
 }
 
@@ -110,10 +112,10 @@ void cmd_invite(int status, int chrono){
     char* invite = malloc(sizeof(char)*MAX_LEN);
 
     if(WIFEXITED(status)){
-        snprintf(invite, MAX_LEN, "enseash [exit:%d|%ds] %% ", WEXITSTATUS(status), chrono);
+        snprintf(invite, MAX_LEN, "enseash [exit:%d|%dms] %% ", WEXITSTATUS(status), chrono);
     }
     else if(WIFSIGNALED(status)){
-        snprintf(invite, MAX_LEN, "enseash [exit:%d|%ds] %% ", WTERMSIG(status), chrono);
+        snprintf(invite, MAX_LEN, "enseash [exit:%d|%dms] %% ", WTERMSIG(status), chrono);
     }
     else{
         snprintf(invite, MAX_LEN, "enseash %% ");
