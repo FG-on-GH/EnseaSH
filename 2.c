@@ -58,8 +58,11 @@ int main(){
 
     //REPL
     while(1){
-
+        char* buffer = malloc(sizeof(char)*MAX_LEN);
+        my_print("enseash % ");
+        get_command(buffer);
+        exe_command(buffer);
     }
-    my_print("enseash % ");
+    
     return EXIT_SUCCESS;
 }
