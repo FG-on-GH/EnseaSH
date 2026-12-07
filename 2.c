@@ -36,8 +36,9 @@ void get_command(char* buffer){
     else if(nb_read>0 && buffer[nb_read-1]=='\n'){
         buffer[nb_read-1]='\0';
     }
-    // buffer[nb_read]==0 -> no char was read
-    // buffer[nb_read-1]!='\n' -> the user's '\n' was after MAX_LEN
+    // nb_read-1 is the index of last char read
+    // nb_read==0 -> no char was read
+    // buffer[nb_read-1]!='\n' -> last char read wasn't '\n' -> the user's '\n' was after MAX_LEN
     // In both cases we need a propper '\0' to end the string
     else{
         buffer[nb_read]='\0';
