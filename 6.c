@@ -52,6 +52,7 @@ void get_command(char* buffer, char** arg_list){
                 letter_in_arg=0;
             }
             else if(buffer[i]=='\n'){
+                arg_list[nb_arg][letter_in_arg]='\0';
                 nb_arg++;
                 arg_list[nb_arg]=(char*)NULL;
             }
