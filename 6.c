@@ -43,8 +43,17 @@ void get_command(char* buffer, char** arg_list){
         exit_flag = EXIT_SIGNAL;
     }
     else{
+
         int nb_arg=0;
         int letter_in_arg=0;
+
+        // restore null slot from previous iteration
+        static int null_idx=-1;
+        static char* saved_slot=NULL;
+        if(null_idx!=-1){
+            arg_list[null_idx] = saved_slot;
+        }
+
         for(int i=0; i<nb_read; i++){
             if(buffer[i]==' '){ // space => write next argument
                 arg_list[nb_arg][letter_in_arg]='\0';
@@ -54,6 +63,8 @@ void get_command(char* buffer, char** arg_list){
             else if(buffer[i]=='\n'){
                 arg_list[nb_arg][letter_in_arg]='\0';
                 nb_arg++;
+                null_idx = nb_arg;
+                saved_slot = arg_list[null_idx];
                 arg_list[nb_arg]=(char*)NULL;
             }
             else{
